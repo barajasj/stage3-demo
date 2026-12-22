@@ -108,9 +108,9 @@ This hybrid approach keeps the project simple while providing stronger evidence 
 
 ### 3.3 Model
 
-Use Devin model `SWE-2.0`, as requested.
+Use Devin model `SWE-2`, as requested.
 
-Certification caution: the requirement image explicitly mentions mid-tier models such as Sonnet or GPT-4. If the reviewer questions whether SWE-2.0 satisfies that requirement, change the model to `claude-sonnet-4` and rerun the same evaluation. Do not claim mid-tier compliance unless the certification owner accepts SWE-2.0.
+Certification caution: the requirement image explicitly mentions mid-tier models such as Sonnet or GPT-4. If the reviewer questions whether SWE-2 satisfies that requirement, change the model to `claude-sonnet-4` and rerun the same evaluation. Do not claim mid-tier compliance unless the certification owner accepts SWE-2.
 
 ### 3.4 Files intentionally not copied from the reference project
 
@@ -201,7 +201,7 @@ Stop and resolve authentication before continuing.
 This command sends one small prompt through the same script Promptfoo will use:
 
 ```powershell
-node ./devin.js "Reply with OK" '{"config":{"model":"SWE-2.0"}}' "smoke-test"
+node ./devin.js "Reply with OK" '{"config":{"model":"SWE-2"}}' "smoke-test"
 ```
 
 If this fails, fix the Devin CLI or model problem before trying to run Promptfoo.
@@ -418,13 +418,13 @@ prompts:
 
 defaultTest:
   options:
-    provider: 'Devin SWE-2.0'
+    provider: 'Devin SWE-2'
 
 providers:
   - id: 'exec: node ./devin.js'
-    label: 'Devin SWE-2.0'
+    label: 'Devin SWE-2'
     config:
-      model: 'SWE-2.0'
+      model: 'SWE-2'
 
 tests:
   - description: Ticket 01 - DX Coil Height
@@ -502,7 +502,7 @@ What this configuration does:
 - Loads all three HVAC tickets.
 - Runs the Cartesian product: 3 prompts × 3 tickets = 9 combinations.
 - Applies four distinct criteria to each combination.
-- Uses SWE-2.0 through the existing Devin CLI script.
+- Uses SWE-2 through the existing Devin CLI script.
 - Writes a browser-viewable `results.html` file.
 
 Validate the configuration:
@@ -651,10 +651,10 @@ If the run fails before producing results:
    npx promptfoo eval --no-cache --verbose
    ```
 
-5. If SWE-2.0 is rejected or too slow, temporarily change this line in `promptfooconfig.yaml`:
+5. If SWE-2 is rejected or too slow, temporarily change this line in `promptfooconfig.yaml`:
 
    ```yaml
-   model: 'SWE-2.0'
+   model: 'SWE-2'
    ```
 
    to:
@@ -958,7 +958,7 @@ See `evaluation-criteria.md` for details.
 
 ## Model Note
 
-The configured provider is Devin `SWE-2.0` as requested by the project owner. If the certification reviewer requires explicit mid-tier-model evidence, change the model in `promptfooconfig.yaml` to `claude-sonnet-4` and rerun the same unchanged evaluation suite.
+The configured provider is Devin `SWE-2` as requested by the project owner. If the certification reviewer requires explicit mid-tier-model evidence, change the model in `promptfooconfig.yaml` to `claude-sonnet-4` and rerun the same unchanged evaluation suite.
 ````
 
 Keep the README factual. Do not claim that V3 performs better unless the measured results demonstrate it.
@@ -1030,7 +1030,7 @@ devin auth login
 First confirm the configured model:
 
 ```yaml
-model: 'SWE-2.0'
+model: 'SWE-2'
 ```
 
 If necessary, test the certification-friendlier fallback:
