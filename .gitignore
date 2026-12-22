@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Secrets and local environment
+.env
+.env.*
+
+# Promptfoo generated output
+results.html
+results.json
+results.csv
+promptfoo-output.*
+promptfoo-redteam-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
